@@ -138,16 +138,16 @@ public class Week2PracticeTest {
 
         double speed = 10;
         // log speed with name "speed"
-
+            Telemetry.log("speed", speed);
         double batteryVoltage = 12.5;
         // log batteryVoltage with name "batteryVoltage"
-
+            Telemetry.log("batteryVoltage", batteryVoltage);
         String status = "OK";
         // log status with name "status"
-
+            Telemetry.log("status", status);
         boolean isEnabled = true;
         // log isEnabled with name "isEnabled"
-        
+            Telemetry.log("isEnabled", isEnabled);
         // --- DO NOT MODIFY BELOW THIS LINE ---
         assertTrue(backend.getLastAction("speed").value().toString().contains("10"), "Telemetry speed value should be 10");
         assertTrue(backend.getLastAction("batteryVoltage").value().toString().contains("12.5"), "Telemetry batteryVoltage value should be 12.5");
@@ -164,7 +164,7 @@ public class Week2PracticeTest {
         boolean returnValue = false;
         // TODO: set returnValue to true ONLY IF the battery is powered AND DriverStation is connected AND there are NO errors.
         // Use logical operators (&&, ||, !)
-        
+        if (hasBatteryPower == hasBatPower)
         
         return returnValue;
     }
