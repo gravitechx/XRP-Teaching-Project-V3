@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 
 public class Week3PracticeTest {
-/* 
+ 
     // =========================================================================
     // HELPER CLASSES (For Practice Exercises)
     // =========================================================================
@@ -21,15 +21,20 @@ public class Week3PracticeTest {
     // PRACTICE 3.1: Basic Class Structure
     // TODO: Define instance fields for this class.
     public static class PracticeFlywheel {
+
         // TODO: Declare two private instance fields:
         // 1. An int named 'canID' (CAN id is the number we identify the motor with)
         // 2. A double named 'maxRPM'
-        
+        private int canID;
+        private double maxRPM;
+
 
         // Default constructor
         public PracticeFlywheel() {
             // TODO: Initialize 'canID' to 10 and 'maxRPM' to 5690.0 inside this default constructor
-            
+            canID = 10;
+            maxRPM = 5690.0;
+
         }
 
         // Getter methods to support assertions (Do not modify)
@@ -48,8 +53,8 @@ public class Week3PracticeTest {
         assertEquals(5690.0, flywheel.getMaxRPM(), 0.001, "Flywheel default max RPM should be 5690.0");
     }
 
-    */
-    /* 
+    
+     
     // PRACTICE 3.2: Parameterized Constructor & 'this' Keyword
     // TODO: Implement the constructor using parameters and 'this'.
     public static class PracticeElevator {
@@ -100,5 +105,5 @@ public class Week3PracticeTest {
         assertNotEquals(elevatorA.getCanID(), elevatorB.getCanID(), "Elevator objects should have distinct CAN IDs");
         assertNotEquals(elevatorA.getGearRatio(), elevatorB.getGearRatio(), "Elevator objects should have distinct gear ratios");
     }
-    */
+    
 }
