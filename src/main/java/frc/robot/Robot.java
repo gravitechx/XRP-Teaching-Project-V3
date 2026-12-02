@@ -73,7 +73,7 @@ public class Robot extends TimedRobot {
 
     @Override
     public void utilityInit() {
-        Telemetry.log(name: "Robot Mode");
+        Telemetry.log("Robot Mode", "utility");
         // Cancels all running commands at the start of test mode.
     }
 
