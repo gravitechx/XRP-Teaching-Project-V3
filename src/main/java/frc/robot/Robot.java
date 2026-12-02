@@ -4,8 +4,16 @@
 
 package frc.robot;
 
+import org.wpilib.command3.Command;
+import org.wpilib.command3.Scheduler;
+import org.wpilib.command3.button.CommandJoystick;
+import org.wpilib.command3.button.CommandXboxController;
+import org.wpilib.driverstation.Joystick;
 import org.wpilib.framework.TimedRobot;
 import org.wpilib.telemetry.Telemetry;
+
+import frc.robot.mechanisms.Arm;
+import frc.robot.mechanisms.Drivetrain;
 
 /**
  * The methods in this class are called automatically corresponding to each
@@ -15,15 +23,21 @@ import org.wpilib.telemetry.Telemetry;
  * this project, you must also update the Main.java file in the project.
  */
 public class Robot extends TimedRobot {
+    public Drivetrain drivetrain = new Drivetrain();
+    public Arm arm = new Arm();
     /**
      * This function is run when the robot is first started up and should be used
      * for any
      * initialization code.
      */
+    public CommandXboxController joystick = new CommandXboxController(0);
     public Robot() {
-        // Instantiate our RobotContainer. This will perform all our button bindings,
-        // and put our
-        // autonomous chooser on the dashboard.
+        joystick.a().onTrue(drivetrain.motorCmd(0.5));
+        //joystick.b().onTrue(arm.moveArm(90));
+        joystick.x().whileTrue(arm.moveArm(5));
+
+        joystick.y().whileTrue(arm.moveArm(-5));
+        //joystick.a().onFalse(drivetrain.rightMotorCmd(0));
     }
 
     /**
@@ -38,7 +52,7 @@ public class Robot extends TimedRobot {
      */
     @Override
     public void robotPeriodic() {
-        //
+        Scheduler.getDefault().run();
     }
 
     /** This function is called once each time the robot enters Disabled mode. */
