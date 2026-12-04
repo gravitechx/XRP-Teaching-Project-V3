@@ -64,7 +64,12 @@ public class Week3PracticeTest {
 
         // TODO: Write a constructor that accepts (int canID, double gearRatio, boolean isInverted)
         // TODO: Assign the parameter values to the instance fields using 'this'
-
+        public PracticeElevator(int canID, double gearRatio, boolean isInverted) {
+            canID = this.canID;
+            gearRatio = this.gearRatio;
+            isInverted = this.isInverted;
+            
+        }
         
 
         // Getter methods to support assertions (Do not modify)

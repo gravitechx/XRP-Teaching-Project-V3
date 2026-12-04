@@ -164,7 +164,7 @@ public class Week2PracticeTest {
         boolean returnValue = false;
         // TODO: set returnValue to true ONLY IF the battery is powered AND DriverStation is connected AND there are NO errors.
         // Use logical operators (&&, ||, !)
-        if (hasBatteryPower == hasBatPower && isDSConnected == isDSConn && hasErrors != hasProblems) {
+        if (hasBatteryPower && isDSConnected && !hasErrors) {
             returnValue = true;
         }
         
