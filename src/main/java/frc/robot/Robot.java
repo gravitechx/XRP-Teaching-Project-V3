@@ -5,6 +5,9 @@
 package frc.robot;
 
 import org.wpilib.framework.TimedRobot;
+import org.wpilib.telemetry.Telemetry;
+
+import frc.robot.mechanisms.Drivetrain;
 
 /**
  * The methods in this class are called automatically corresponding to each
@@ -19,10 +22,12 @@ public class Robot extends TimedRobot {
      * for any
      * initialization code.
      */
+    Drivetrain drivetrain = new Drivetrain();
     public Robot() {
         // Instantiate our RobotContainer. This will perform all our button bindings,
         // and put our
         // autonomous chooser on the dashboard.
+        Telemetry.log("Robot mode" , "no mode");
     }
 
     /**
@@ -43,7 +48,9 @@ public class Robot extends TimedRobot {
     /** This function is called once each time the robot enters Disabled mode. */
     @Override
     public void disabledInit() {
+    Telemetry.log("Robot mode" , "disabled");
     }
+
 
     @Override
     public void disabledPeriodic() {
@@ -51,6 +58,7 @@ public class Robot extends TimedRobot {
 
     @Override
     public void autonomousInit() {
+    Telemetry.log("Robot mode" , "auto");
     }
 
     /** This function is called periodically during autonomous. */
@@ -60,7 +68,7 @@ public class Robot extends TimedRobot {
 
     @Override
     public void teleopInit() {
-
+Telemetry.log("Robot mode" , "teleop");
     }
 
     /** This function is called periodically during operator control. */
@@ -71,6 +79,7 @@ public class Robot extends TimedRobot {
     @Override
     public void utilityInit() {
         // Cancels all running commands at the start of test mode.
+   Telemetry.log("Robot mode" , "utility");
     }
 
     /** This function is called periodically during test mode. */
