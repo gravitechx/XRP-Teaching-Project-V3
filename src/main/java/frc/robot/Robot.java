@@ -4,7 +4,11 @@
 
 package frc.robot;
 
+import org.wpilib.command3.Scheduler;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.framework.TimedRobot;
+
+import frc.robot.mechanisms.Arm;
 
 /**
  * The methods in this class are called automatically corresponding to each
@@ -14,15 +18,18 @@ import org.wpilib.framework.TimedRobot;
  * this project, you must also update the Main.java file in the project.
  */
 public class Robot extends TimedRobot {
-    /**
-     * This function is run when the robot is first started up and should be used
-     * for any
-     * initialization code.
-     */
+    private CommandXboxController xBoxcontroller = new CommandXboxController(0);
+    private Arm arm = new Arm();
     public Robot() {
         // Instantiate our RobotContainer. This will perform all our button bindings,
         // and put our
         // autonomous chooser on the dashboard.
+        configureKeybindings();
+    }
+
+    public void configureKeybindings() {
+        xBoxcontroller.leftTrigger().whileTrue(arm.rotateArm(90)).whileFalse(arm.rotateArm(0));
+        xBoxcontroller.rightTrigger().whileTrue(arm.rotateArm(30)).whileFalse(arm.rotateArm(0));
     }
 
     /**
@@ -38,6 +45,7 @@ public class Robot extends TimedRobot {
     @Override
     public void robotPeriodic() {
         //
+        Scheduler.getDefault().run();
     }
 
     /** This function is called once each time the robot enters Disabled mode. */
