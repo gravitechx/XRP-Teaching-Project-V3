@@ -6,7 +6,9 @@ package frc.robot;
 
 import org.wpilib.framework.TimedRobot;
 import org.wpilib.telemetry.Telemetry;
+import org.wpilib.xrp.XRPMotor;
 
+import frc.robot.mechanisms.Arm;
 import frc.robot.mechanisms.Drivetrain;
 
 /**
@@ -23,11 +25,13 @@ public class Robot extends TimedRobot {
      * initialization code.
      */
     Drivetrain drivetrain = new Drivetrain();
+    Arm arm = new Arm();
     public Robot() {
         // Instantiate our RobotContainer. This will perform all our button bindings,
         // and put our
         // autonomous chooser on the dashboard.
         Telemetry.log("Robot mode" , "no mode");
+        arm.setPosition();
     }
 
     /**
