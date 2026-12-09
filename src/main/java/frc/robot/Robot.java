@@ -4,6 +4,9 @@
 
 package frc.robot;
 
+import org.wpilib.command3.Command;
+import org.wpilib.command3.Scheduler;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.framework.TimedRobot;
 import org.wpilib.telemetry.Telemetry;
 import org.wpilib.xrp.XRPMotor;
@@ -24,15 +27,73 @@ public class Robot extends TimedRobot {
      * for any
      * initialization code.
      */
-    Drivetrain drivetrain = new Drivetrain();
+    Drivetrain driveSubsystem = new Drivetrain();
     Arm arm = new Arm();
+    CommandXboxController controller = new CommandXboxController(0);
     public Robot() {
         // Instantiate our RobotContainer. This will perform all our button bindings,
         // and put our
         // autonomous chooser on the dashboard.
         Telemetry.log("Robot mode" , "no mode");
         arm.setPosition();
+        configureBindings();
     }
+
+    public void configureBindings() {
+        controller.a().onTrue(Command.noRequirements(
+                (coroutine) -> {
+                    Telemetry.log("A","is pressed");
+                }
+            ).named("Button a pressed")
+        );
+        controller.a().onFalse(Command.noRequirements(
+                (coroutine) -> {
+                    Telemetry.log("A", "is not pressed");
+                }      
+            ).named("Button a released")
+        );
+
+        controller.b().onTrue(Command.noRequirements(
+                (coroutine) -> {
+                    Telemetry.log("B","is pressed");
+                }
+            ).named("Button b pressed")
+        );
+        controller.b().onFalse(Command.noRequirements(
+                (coroutine) -> {
+                    Telemetry.log("B", "is not pressed");
+                }      
+            ).named("Button b released")
+        );
+
+        controller.y().onTrue(Command.noRequirements(
+                (coroutine) -> {
+                    Telemetry.log("Y","is pressed");
+                }
+            ).named("Button y pressed")
+        );
+        controller.y().onFalse(Command.noRequirements(
+                (coroutine) -> {
+                    Telemetry.log("Y", "is not pressed");
+                }      
+            ).named("Button y released")
+        );
+        controller.x().onTrue(Command.noRequirements(
+                (coroutine) -> {
+                    Telemetry.log("X","is pressed");
+                }
+            ).named("Button x pressed")
+        );
+        controller.x().onFalse(Command.noRequirements(
+                (coroutine) -> {
+                    Telemetry.log("X", "is not pressed");
+                }      
+            ).named("Button x released")
+        );
+    }
+
+
+
 
     /**
      * This function is called every 20 ms, no matter the mode. Use this for items
@@ -46,7 +107,7 @@ public class Robot extends TimedRobot {
      */
     @Override
     public void robotPeriodic() {
-        //
+        Scheduler.getDefault().run();
     }
 
     /** This function is called once each time the robot enters Disabled mode. */
@@ -62,17 +123,18 @@ public class Robot extends TimedRobot {
 
     @Override
     public void autonomousInit() {
-    Telemetry.log("Robot mode" , "auto");
+        Telemetry.log("Robot mode" , "auto");
+        driveSubsystem.driveForward();
     }
 
-    /** This function is called periodically during autonomous. */
+    /**P This function is called periodically during autonomous. */
     @Override
     public void autonomousPeriodic() {
     }
 
     @Override
     public void teleopInit() {
-Telemetry.log("Robot mode" , "teleop");
+        Telemetry.log("Robot mode" , "teleop");
     }
 
     /** This function is called periodically during operator control. */

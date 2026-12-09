@@ -12,4 +12,6 @@ public class Arm implements Mechanism{
     public void setPosition(){
         arm.setAngle(120);
     }
+
+    
 }
