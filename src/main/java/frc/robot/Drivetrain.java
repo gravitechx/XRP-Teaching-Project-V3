@@ -7,28 +7,33 @@ import org.wpilib.command3.Mechanism;
 import org.wpilib.units.measure.Voltage;
 import org.wpilib.xrp.XRPGyro;
 import org.wpilib.xrp.XRPMotor;
+import org.wpilib.xrp.XRPOnBoardIO;
 
 public class Drivetrain implements Mechanism {
-    XRPMotor rMotor;
     XRPMotor lMotor;
+    XRPMotor rMotor;
     XRPGyro gyro;
+    XRPOnBoardIO light;
 
     public Drivetrain() {
-        rMotor = new XRPMotor(0);
-        lMotor = new XRPMotor(1);
+        lMotor = new XRPMotor(0);
+        rMotor = new XRPMotor(1);
+        rMotor.setInverted(true); // move to configs later
+        gyro = new XRPGyro();
+        light = new XRPOnBoardIO();
     }
 
     public void driveWithVoltage(double volts) {
-        rMotor.setVoltage(volts);
         lMotor.setVoltage(volts);
+        rMotor.setVoltage(volts);
     }
 // Degrees -> void
     public void turn(double degrees, double volts) { // gotta figure out how to actually make it turn to that degree amount
         if (rightTurn(degrees)) {
-            rMotor.setVoltage(-volts);
+            lMotor.setVoltage(-volts);
             lMotor.setVoltage(volts);
         } else {
-            rMotor.setVoltage(volts);
+            lMotor.setVoltage(volts);
             lMotor.setVoltage(-volts);
         }
         
@@ -45,6 +50,7 @@ public class Drivetrain implements Mechanism {
 
     public Command driveCommand(DoubleSupplier volts) {
         return this.run(coroutine -> {
+            light.setLed(true);
             this.driveWithVoltage(volts.getAsDouble());
             coroutine.park();
         }).named("Drive Command");

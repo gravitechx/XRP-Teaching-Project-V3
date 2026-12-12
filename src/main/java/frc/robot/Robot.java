@@ -25,7 +25,7 @@ public class Robot extends TimedRobot {
         drivetrain = new Drivetrain();
         controller = new CommandXboxController(0);
         drivetrain.setDefaultCommand(drivetrain.driveCommand(() -> controller.getRightTrigger()));
-        
+        controller.a().whileTrue(drivetrain.driveCommand(() -> 0.5));
     }
 
     /**
@@ -57,6 +57,8 @@ public class Robot extends TimedRobot {
 
     @Override
     public void autonomousPeriodic() {
+        drivetrain.rMotor.setVoltage(5);
+        drivetrain.lMotor.setVoltage(5);
     }
 
     @Override

@@ -12,10 +12,13 @@
       "decayRate": 0,
       "incKey": 563,
       "keyRate": 0.01
+    }, {
+      "decKey": 555,
+      "incKey": 554
     }],
-    "axisCount": 3,
+    "axisCount": 4,
     "buttonCount": 4,
-    "buttonKeys": [571, 569, 548, 567],
+    "buttonKeys": [571, 569, 548, 567, 656],
     "povConfig": [{
       "keyDown": 614,
       "keyDownLeft": 613,
@@ -28,13 +31,7 @@
     }],
     "povCount": 1
   }, {
-    "axisConfig": [{
-      "decKey": 555,
-      "incKey": 557
-    }, {
-      "decKey": 554,
-      "incKey": 556
-    }],
+    "axisConfig": [{"incKey": 557}, {"incKey": 556}],
     "axisCount": 2,
     "buttonCount": 4,
     "buttonKeys": [558, 597, 599, 600],
