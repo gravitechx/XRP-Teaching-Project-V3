@@ -86,7 +86,8 @@ public class Robot extends TimedRobot {
         );
         controller.x().onFalse(Command.noRequirements(
                 (coroutine) -> {
-                    Telemetry.log("X", "is not pressed");
+                    arm.setAngle(120);
+    }
                 }      
             ).named("Button x released")
         );
