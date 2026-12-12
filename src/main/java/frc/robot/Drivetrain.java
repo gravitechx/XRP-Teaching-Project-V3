@@ -27,6 +27,12 @@ public class Drivetrain implements Mechanism {
         lMotor.setVoltage(volts);
         rMotor.setVoltage(volts);
     }
+
+    public void driveWithThrottle(double throttle) {
+        lMotor.setThrottle(throttle);
+        rMotor.setThrottle(throttle);
+    }
+
 // Degrees -> void
     public void turn(double degrees, double volts) { // gotta figure out how to actually make it turn to that degree amount
         if (rightTurn(degrees)) {
@@ -48,11 +54,10 @@ public class Drivetrain implements Mechanism {
         }
     }
 
-    public Command driveCommand(DoubleSupplier volts) {
-        return this.run(coroutine -> {
-            light.setLed(true);
-            this.driveWithVoltage(volts.getAsDouble());
-            coroutine.park();
+    public Command driveCommand(DoubleSupplier throttle) {
+        return this.runRepeatedly(() -> {
+            // System.out.println("I am running!");
+            driveWithThrottle(throttle.getAsDouble());
         }).named("Drive Command");
     }
 }

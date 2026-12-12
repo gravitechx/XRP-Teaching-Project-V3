@@ -8,6 +8,7 @@ import java.util.function.DoubleSupplier;
 
 import org.wpilib.command3.Scheduler;
 import org.wpilib.command3.button.CommandXboxController;
+import org.wpilib.driverstation.DriverStation;
 import org.wpilib.framework.TimedRobot;
 
 /**
@@ -24,8 +25,7 @@ public class Robot extends TimedRobot {
     public Robot() {
         drivetrain = new Drivetrain();
         controller = new CommandXboxController(0);
-        drivetrain.setDefaultCommand(drivetrain.driveCommand(() -> controller.getRightTrigger()));
-        controller.a().whileTrue(drivetrain.driveCommand(() -> 0.5));
+        drivetrain.setDefaultCommand(drivetrain.driveCommand(() -> DriverStation.getGenericHID(0).getRawAxis(3)));
     }
 
     /**
@@ -57,8 +57,7 @@ public class Robot extends TimedRobot {
 
     @Override
     public void autonomousPeriodic() {
-        drivetrain.rMotor.setVoltage(5);
-        drivetrain.lMotor.setVoltage(5);
+        drivetrain.driveWithThrottle(0.5);
     }
 
     @Override
@@ -68,6 +67,9 @@ public class Robot extends TimedRobot {
 
     @Override
     public void teleopPeriodic() {
+        // System.out.println(Scheduler.getDefault().getRunningCommands().toString());
+        // System.out.println(DriverStation.getGenericHID(0).getRawAxis(3));
+        // System.out.println("motor throttle: " + drivetrain.rMotor.getThrottle());
     }
 
     @Override
