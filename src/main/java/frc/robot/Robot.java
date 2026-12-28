@@ -25,7 +25,8 @@ public class Robot extends TimedRobot {
     public Robot() {
         drivetrain = new Drivetrain();
         controller = new CommandXboxController(0);
-        drivetrain.setDefaultCommand(drivetrain.driveCommand(() -> DriverStation.getGenericHID(0).getRawAxis(3)));
+        drivetrain.setDefaultCommand(drivetrain.driveCommand(() -> DriverStation.getGenericHID(0).getRawAxis(0),
+                                                             () -> DriverStation.getGenericHID(0).getRawAxis(1)));
     }
 
     /**
@@ -57,7 +58,7 @@ public class Robot extends TimedRobot {
 
     @Override
     public void autonomousPeriodic() {
-        drivetrain.driveWithThrottle(0.5);
+        
     }
 
     @Override
